@@ -19,7 +19,8 @@ MODEL_REGISTRY = {
 }
 
 def resolve_models(selected):
-    if Models.ALL in selected:
-        return list(MODEL_REGISTRY.values())
-    
-    return [MODEL_REGISTRY[Models[s]] for s in selected]
+    """Provider model ids for a list of Models members (or their names)."""
+    members = [m if isinstance(m, Models) else Models[m] for m in selected]
+    if Models.ALL in members:
+        return [MODEL_REGISTRY[m] for m in (Models.QWEN, Models.DEEPSEEK, Models.MISTRAL)]
+    return [MODEL_REGISTRY[m] for m in members]

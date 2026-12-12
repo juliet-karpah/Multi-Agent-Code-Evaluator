@@ -1,4 +1,3 @@
-f"""
 Problem:
 {coding_question}
 
@@ -11,12 +10,5 @@ Response A:
 Response B:
 {model_b}
 
-Instructions:
-- Compare Response A and Response B using the evaluation criteria.
-- Select exactly one winner: A or B.
-- Explain your reasoning briefly.
-
-Output format:
-Winner: <A or B>
-Reason: <short explanation>
-"""
+Compare Response A and Response B using the criteria in the instructions and pick exactly one winner.
+Reply with the JSON object only.

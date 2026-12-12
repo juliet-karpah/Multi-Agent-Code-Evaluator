@@ -1,41 +1,26 @@
-import mlflow
+import json
 import tempfile
 from pathlib import Path
-import json
 
 
-def log_run(
-    run_id,
-    config_version,
-    dataset_name,
-    dataset_version,
-    models,
-    scoring_version,
-    metrics,
-    config_snapshot,
-):
+def log_run(run_id, config_version, dataset_name, dataset_version, models,
+            scoring_version, metrics, config_snapshot, artifact_dir=None):
+    import mlflow  # imported lazily so the rest of the pipeline runs without it
+
     with mlflow.start_run(run_name=str(run_id)):
+        mlflow.log_param("config_version", config_version)
+        mlflow.log_param("dataset_name", dataset_name)
+        mlflow.log_param("dataset_version", dataset_version)
+        mlflow.log_param("models", ",".join(models))
+        mlflow.log_param("scoring_version", scoring_version)
 
-      mlflow.log_param("config_version", config_version)
-      mlflow.log_param("dataset_name", dataset_name)
-      mlflow.log_param("data_version", dataset_version)
-      mlflow.log_param("models", ",".join(models))
-      mlflow.log_param("scoring_version", scoring_version)
+        for name, value in metrics.items():
+            mlflow.log_metric(name, value)
 
-      for key, value in config_snapshot.items():
-         mlflow.log_param(key, value)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            config_path = Path(tmpdir) / "config.json"
+            config_path.write_text(json.dumps(config_snapshot, indent=2))
+            mlflow.log_artifact(str(config_path))
 
-      for metric_name, metric_value in metrics.items():
-         mlflow.log_metric(metric_name, metric_value)
-
-      with tempfile.TemporaryDirectory() as tmpdir:
-         tmpdir = Path(tmpdir)
-
-         config_path = tmpdir / "config.json"
-         config_path.write_text(json.dumps(config_snapshot, indent=2))
-
-         mlflow.log_artifact(str(config_path))
-
-   
-
-    
+        if artifact_dir:  # results.json, report.md and charts
+            mlflow.log_artifacts(str(artifact_dir))

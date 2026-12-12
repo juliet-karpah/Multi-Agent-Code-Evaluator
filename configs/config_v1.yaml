@@ -5,16 +5,18 @@ models:
   selected:
     - QWEN
     - MISTRAL
+    - DEEPSEEK
 
 solver:
   prompt_version: v1
 
 questions:
+  name: questions_v1
   version: v1
-  file: backend/app/data/questions.json
+  file: Backend/data/questions_v1.json
   filter:
-    difficulty: ["easy","medium"]
-    topics: ["arrays", "strings"]
+    difficulty: ["easy", "medium"]
+    category: ["array", "string", "dp"]
 
 scoring:
   version: v1

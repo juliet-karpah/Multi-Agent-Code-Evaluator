@@ -10,18 +10,19 @@ class ModelClient(ABC):
     """
 
     @abstractmethod
-    async def generate(self, model, problem):
+    async def generate(self, model, prompt):
         """
         Every Class that inherits ModelClient must implement.
 
         :param model: The name of the LLM to generate code from.
-        :param problem: The coding problem.
+        :param prompt: The full prompt text.
         """
         pass
 
-    async def generate_from_many(self, models, problem):
+    async def generate_from_many(self, models, prompt):
+        """Query every model concurrently. Returns {model: {success, error, output}}."""
         tasks = {
-            model: asyncio.create_task(self.generate(model, problem))
+            model: asyncio.create_task(self.generate(model, prompt))
             for model in models
         }
 

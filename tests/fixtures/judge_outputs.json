@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {
+      "raw": "{\"winner\": \"A\", \"reason\": \"clearer\", \"confidence\": 0.8}",
+      "expect_winner": "A"
+    },
+    {
+      "raw": "```json\n{\"winner\": \"B\", \"reason\": \"faster\", \"confidence\": 0.6}\n```",
+      "expect_winner": "B"
+    },
+    {
+      "raw": "Winner: A\nReason: older plain-text format",
+      "expect_winner": null
+    }
+  ]
+}
