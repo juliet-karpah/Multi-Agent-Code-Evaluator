@@ -2,7 +2,7 @@
 
 A pipeline for evaluating code written by open-source LLMs. It asks coding models to solve algorithm problems, runs each answer in an isolated Docker sandbox against test cases, scores the results, and uses a stronger LLM as a judge to pick the better of two correct solutions.
 
-![Architecture](architecture.png)
+![Architecture](https://github.com/juliet-karpah/Multi-Agent-Code-Evaluator/blob/fix/pipeline/docs/architecture1.png)
 
 ## How this was built
 I designed the project (evaluation approach, scoring and aggregation, question set)
