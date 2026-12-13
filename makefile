@@ -1,3 +1,4 @@
+export MLFLOW_TRACKING_URI ?= http://localhost:5001
 CONFIG ?= configs/config_v1.yaml
 
 eval:

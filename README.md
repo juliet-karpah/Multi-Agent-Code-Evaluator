@@ -4,6 +4,12 @@ A pipeline for evaluating code written by open-source LLMs. It asks coding model
 
 ![Architecture](architecture.png)
 
+## How this was built
+I designed the project (evaluation approach, scoring and aggregation, question set)
+and debugged it against real model runs. I used Claude (Anthropic) to help fix
+pipeline bugs, build the sandbox executor, judge pipeline, report and tests, and I
+reviewed and reworked parts of it myself. I can walk through any part of the code.
+
 ## How it works
 
 ```
@@ -109,9 +115,9 @@ One run of 15 algorithm problems (Easy to Medium). Solvers are small open models
 | Gemma | 14/15 (93%) | 0.96 | 0.85 | 8/12 |
 | Llama | 12/15 (80%) | 0.89 | 0.82 | 4/12 |
 
-![Fully correct rate](docs/results/run-2c25a4c7-dbae-47b3-b170-9ead8455a7a6/pass_rate.png)
-![Failures by type](docs/results/run-2c25a4c7-dbae-47b3-b170-9ead8455a7a6/failures.png)
-![Judge win rates](docs/results/run-2c25a4c7-dbae-47b3-b170-9ead8455a7a6/judge_win_rates.png)
+![Fully correct rate](https://github.com/juliet-karpah/Multi-Agent-Code-Evaluator/blob/fix/pipeline/docs/results/Run-2c25a4c7-dbae-47b3-b170-9ead8455a7a6/pass_rate.png)
+![Failures by type](https://github.com/juliet-karpah/Multi-Agent-Code-Evaluator/blob/fix/pipeline/docs/results/Run-2c25a4c7-dbae-47b3-b170-9ead8455a7a6/failures.png)
+![Judge win rates](https://github.com/juliet-karpah/Multi-Agent-Code-Evaluator/blob/fix/pipeline/docs/results/Run-2c25a4c7-dbae-47b3-b170-9ead8455a7a6/judge_win_rates.png)
 
 **Failures:** every failure was a `wrong_answer` (Gemma 1, Llama 3). There were no crashes, timeouts, missing code or wrong function names.
 

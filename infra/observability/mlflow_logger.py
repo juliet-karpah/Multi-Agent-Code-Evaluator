@@ -6,7 +6,7 @@ from pathlib import Path
 def log_run(run_id, config_version, dataset_name, dataset_version, models,
             scoring_version, metrics, config_snapshot, artifact_dir=None):
     import mlflow  # imported lazily so the rest of the pipeline runs without it
-
+    mlflow.set_experiment("multi-agent-code-evaluator")
     with mlflow.start_run(run_name=str(run_id)):
         mlflow.log_param("config_version", config_version)
         mlflow.log_param("dataset_name", dataset_name)
