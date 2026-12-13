@@ -1,0 +1,2940 @@
+{
+  "evaluations": [
+    {
+      "id": "4edb3558-11b2-431e-b9b6-76ba005e8cd0",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "llama",
+      "question_id": 1,
+      "solver_prompt_version": "v1",
+      "agent_code": "def is_palindrome(s):\n    # Clean the string by converting to lowercase and removing non-alphanumeric characters\n    cleaned_s = ''.join(char for char in s if char.isalnum()).lower()\n    \n    # Compare the cleaned string with its reverse\n    return cleaned_s == cleaned_s[::-1]",
+      "results": [
+        {
+          "input": "A man, a plan, a canal: Panama",
+          "actual": true,
+          "expected": true,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "race a car",
+          "actual": false,
+          "expected": false,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": " ",
+          "actual": true,
+          "expected": true,
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 3,
+        "passed": 3,
+        "failed": 0
+      },
+      "runtime_ms": 451.2531780055724,
+      "failure_type": null
+    },
+    {
+      "id": "8e589464-bb69-40ef-ba80-9247a09454ab",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "gemma",
+      "question_id": 1,
+      "solver_prompt_version": "v1",
+      "agent_code": "def is_palindrome(s):\n    new_string = filter(str.isalnum, s)\n    new_string = \"\".join(list(new_string)).lower()\n    l, r = 0, len(new_string) - 1\n    while l < r:\n        if new_string[l] != new_string[r]:\n            return False\n        l += 1\n        r -= 1\n    return True",
+      "results": [
+        {
+          "input": "A man, a plan, a canal: Panama",
+          "actual": true,
+          "expected": true,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "race a car",
+          "actual": false,
+          "expected": false,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": " ",
+          "actual": true,
+          "expected": true,
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 3,
+        "passed": 3,
+        "failed": 0
+      },
+      "runtime_ms": 446.7976549931336,
+      "failure_type": null
+    },
+    {
+      "id": "f3a1a4ff-feb7-43f1-8528-54df64a78ad9",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "llama",
+      "question_id": 2,
+      "solver_prompt_version": "v1",
+      "agent_code": "def majority_element(nums):\n    count = 0\n    candidate = None\n\n    for num in nums:\n        if count == 0:\n            candidate = num\n        count += (1 if num == candidate else -1)\n\n    return candidate",
+      "results": [
+        {
+          "input": [
+            3,
+            2,
+            3
+          ],
+          "actual": 3,
+          "expected": 3,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            2,
+            2,
+            1,
+            1,
+            1,
+            2,
+            2
+          ],
+          "actual": 2,
+          "expected": 2,
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "runtime_ms": 763.080089003779,
+      "failure_type": null
+    },
+    {
+      "id": "e7d03549-de90-4d3a-abb3-ad0472042714",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "gemma",
+      "question_id": 2,
+      "solver_prompt_version": "v1",
+      "agent_code": "def majority_element(nums):\n    counts = {}\n    for num in nums:\n        counts[num] = counts.get(num, 0) + 1\n    \n    majority_count = len(nums) // 2\n    \n    for num, count in counts.items():\n        if count > majority_count:\n            return num",
+      "results": [
+        {
+          "input": [
+            3,
+            2,
+            3
+          ],
+          "actual": 3,
+          "expected": 3,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            2,
+            2,
+            1,
+            1,
+            1,
+            2,
+            2
+          ],
+          "actual": 2,
+          "expected": 2,
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "runtime_ms": 558.5120290052146,
+      "failure_type": null
+    },
+    {
+      "id": "50bb911b-229a-4c6a-8722-21497af39f41",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "llama",
+      "question_id": 3,
+      "solver_prompt_version": "v1",
+      "agent_code": "def contains_duplicate(nums):\n    seen = set()\n    for num in nums:\n        if num in seen:\n            return True\n        seen.add(num)\n    return False",
+      "results": [
+        {
+          "input": [
+            1,
+            2,
+            3,
+            1
+          ],
+          "actual": true,
+          "expected": true,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "actual": false,
+          "expected": false,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            1,
+            1,
+            1,
+            3,
+            3,
+            4,
+            3,
+            2,
+            4,
+            2
+          ],
+          "actual": true,
+          "expected": true,
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 3,
+        "passed": 3,
+        "failed": 0
+      },
+      "runtime_ms": 507.7022410114296,
+      "failure_type": null
+    },
+    {
+      "id": "8670a33b-0319-4852-a06d-e609834cd420",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "gemma",
+      "question_id": 3,
+      "solver_prompt_version": "v1",
+      "agent_code": "def contains_duplicate(nums):\n    \"\"\"\n    Given an integer array nums, return true if any value appears at least twice.\n    \"\"\"\n    seen = set()\n    for num in nums:\n        if num in seen:\n            return True\n        seen.add(num)\n    return False",
+      "results": [
+        {
+          "input": [
+            1,
+            2,
+            3,
+            1
+          ],
+          "actual": true,
+          "expected": true,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "actual": false,
+          "expected": false,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            1,
+            1,
+            1,
+            3,
+            3,
+            4,
+            3,
+            2,
+            4,
+            2
+          ],
+          "actual": true,
+          "expected": true,
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 3,
+        "passed": 3,
+        "failed": 0
+      },
+      "runtime_ms": 453.3108080213424,
+      "failure_type": null
+    },
+    {
+      "id": "ed56c0e3-fb2f-4821-971a-e4aa0a91f343",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "llama",
+      "question_id": 4,
+      "solver_prompt_version": "v1",
+      "agent_code": "def longest_palindrome(s: str) -> int:\n    freq = {}\n    for char in s:\n        if char in freq:\n            freq[char] += 1\n        else:\n            freq[char] = 1\n\n    length = 0\n    odd_count = 0\n    for char, count in freq.items():\n        if count % 2 == 0:\n            length += count\n        else:\n            length += count - 1\n            odd_count += 1\n\n    return length + odd_count",
+      "results": [
+        {
+          "input": "abccccdd",
+          "actual": 8,
+          "expected": 7,
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": "a",
+          "actual": 1,
+          "expected": 1,
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 2,
+        "passed": 1,
+        "failed": 1
+      },
+      "runtime_ms": 474.14018597919494,
+      "failure_type": "wrong_answer"
+    },
+    {
+      "id": "a766da6f-e4bf-4d6b-be7a-cbd5f65d0be0",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "gemma",
+      "question_id": 4,
+      "solver_prompt_version": "v1",
+      "agent_code": "def longest_palindrome(s: str) -> int:\n    counts = {}\n    for char in s:\n        counts[char] = counts.get(char, 0) + 1\n    \n    length = 0\n    odd_found = False\n    for count in counts.values():\n        if count % 2 == 0:\n            length += count\n        else:\n            length += count - 1\n            odd_found = True\n    \n    if odd_found:\n        length += 1\n    \n    return length",
+      "results": [
+        {
+          "input": "abccccdd",
+          "actual": 7,
+          "expected": 7,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "a",
+          "actual": 1,
+          "expected": 1,
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "runtime_ms": 462.175519001903,
+      "failure_type": null
+    },
+    {
+      "id": "950a8d1e-f320-4c45-906e-b1688f603f80",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "llama",
+      "question_id": 5,
+      "solver_prompt_version": "v1",
+      "agent_code": "def climb_stairs(n):\n    if n <= 2:\n        return n\n    \n    a, b = 1, 1\n    for _ in range(2, n):\n        a, b = b, a + b\n    \n    return b",
+      "results": [
+        {
+          "input": 2,
+          "actual": 2,
+          "expected": 2,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": 3,
+          "actual": 2,
+          "expected": 3,
+          "error": null,
+          "passed": false
+        }
+      ],
+      "test_summary": {
+        "total_tests": 2,
+        "passed": 1,
+        "failed": 1
+      },
+      "runtime_ms": 508.45675499294885,
+      "failure_type": "wrong_answer"
+    },
+    {
+      "id": "db8951dc-6925-4aee-afd9-52fca2944242",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "gemma",
+      "question_id": 5,
+      "solver_prompt_version": "v1",
+      "agent_code": "def climb_stairs(n):\n    if n <= 2:\n        return n\n    dp = [0] * (n + 1)\n    dp[1] = 1\n    dp[2] = 2\n    for i in range(3, n + 1):\n        dp[i] = dp[i - 1] + dp[i - 2]\n    return dp[n]",
+      "results": [
+        {
+          "input": 2,
+          "actual": 2,
+          "expected": 2,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": 3,
+          "actual": 3,
+          "expected": 3,
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "runtime_ms": 447.63770801364444,
+      "failure_type": null
+    },
+    {
+      "id": "3bca1466-b778-4964-aa4a-b8d14345163d",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "llama",
+      "question_id": 6,
+      "solver_prompt_version": "v1",
+      "agent_code": "def two_sum(nums, target):\n    num_dict = {}\n    for i, num in enumerate(nums):\n        if target - num in num_dict:\n            return sorted([num_dict[target - num], i])\n        num_dict[num] = i\n    return None",
+      "results": [
+        {
+          "input": [
+            [
+              2,
+              7,
+              11,
+              15
+            ],
+            9
+          ],
+          "actual": [
+            0,
+            1
+          ],
+          "expected": [
+            0,
+            1
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              3,
+              2,
+              4
+            ],
+            6
+          ],
+          "actual": [
+            1,
+            2
+          ],
+          "expected": [
+            1,
+            2
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              3,
+              3
+            ],
+            6
+          ],
+          "actual": [
+            0,
+            1
+          ],
+          "expected": [
+            0,
+            1
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              -1,
+              -2,
+              -3,
+              -4,
+              -5
+            ],
+            -8
+          ],
+          "actual": [
+            2,
+            4
+          ],
+          "expected": [
+            2,
+            4
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              0,
+              4,
+              3,
+              0
+            ],
+            0
+          ],
+          "actual": [
+            0,
+            3
+          ],
+          "expected": [
+            0,
+            3
+          ],
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 5,
+        "passed": 5,
+        "failed": 0
+      },
+      "runtime_ms": 437.08422099007294,
+      "failure_type": null
+    },
+    {
+      "id": "8b71bed8-b6f0-46fb-854e-c77cb568ffd5",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "gemma",
+      "question_id": 6,
+      "solver_prompt_version": "v1",
+      "agent_code": "def two_sum(nums, target):\n    num_map = {}\n    for index, num in enumerate(nums):\n        complement = target - num\n        if complement in num_map:\n            return [num_map[complement], index]\n        num_map[num] = index",
+      "results": [
+        {
+          "input": [
+            [
+              2,
+              7,
+              11,
+              15
+            ],
+            9
+          ],
+          "actual": [
+            0,
+            1
+          ],
+          "expected": [
+            0,
+            1
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              3,
+              2,
+              4
+            ],
+            6
+          ],
+          "actual": [
+            1,
+            2
+          ],
+          "expected": [
+            1,
+            2
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              3,
+              3
+            ],
+            6
+          ],
+          "actual": [
+            0,
+            1
+          ],
+          "expected": [
+            0,
+            1
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              -1,
+              -2,
+              -3,
+              -4,
+              -5
+            ],
+            -8
+          ],
+          "actual": [
+            2,
+            4
+          ],
+          "expected": [
+            2,
+            4
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              0,
+              4,
+              3,
+              0
+            ],
+            0
+          ],
+          "actual": [
+            0,
+            3
+          ],
+          "expected": [
+            0,
+            3
+          ],
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 5,
+        "passed": 5,
+        "failed": 0
+      },
+      "runtime_ms": 476.4859279966913,
+      "failure_type": null
+    },
+    {
+      "id": "585c6548-255e-4417-bc23-ab9f590fee1d",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "llama",
+      "question_id": 7,
+      "solver_prompt_version": "v1",
+      "agent_code": "def is_valid(s):\n    stack = []\n    bracket_map = {\")\": \"(\", \"}\": \"{\", \"]\": \"[\"}\n    for c in s:\n        if c in bracket_map.values():\n            stack.append(c)\n        elif c in bracket_map.keys():\n            if not stack or stack.pop() != bracket_map[c]:\n                return False\n    return not stack",
+      "results": [
+        {
+          "input": "()",
+          "actual": true,
+          "expected": true,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "()[]{}",
+          "actual": true,
+          "expected": true,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "(]",
+          "actual": false,
+          "expected": false,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "([)]",
+          "actual": false,
+          "expected": false,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "{[]}",
+          "actual": true,
+          "expected": true,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "",
+          "actual": true,
+          "expected": true,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "(",
+          "actual": false,
+          "expected": false,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "]",
+          "actual": false,
+          "expected": false,
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 8,
+        "passed": 8,
+        "failed": 0
+      },
+      "runtime_ms": 513.6931960005313,
+      "failure_type": null
+    },
+    {
+      "id": "0008ea48-4f32-444d-a25d-d8102610f1d1",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "gemma",
+      "question_id": 7,
+      "solver_prompt_version": "v1",
+      "agent_code": "def is_valid(s):\n    stack = []\n    mapping = {')': '(', ']': '[', '}': '{'}\n    for char in s:\n        if char in mapping:\n            top_element = stack.pop() if stack else '#'\n            if mapping[char] != top_element:\n                return False\n        else:\n            stack.append(char)\n    return not stack",
+      "results": [
+        {
+          "input": "()",
+          "actual": true,
+          "expected": true,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "()[]{}",
+          "actual": true,
+          "expected": true,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "(]",
+          "actual": false,
+          "expected": false,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "([)]",
+          "actual": false,
+          "expected": false,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "{[]}",
+          "actual": true,
+          "expected": true,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "",
+          "actual": true,
+          "expected": true,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "(",
+          "actual": false,
+          "expected": false,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "]",
+          "actual": false,
+          "expected": false,
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 8,
+        "passed": 8,
+        "failed": 0
+      },
+      "runtime_ms": 447.5522509892471,
+      "failure_type": null
+    },
+    {
+      "id": "c2636df9-b3fd-4224-b10a-c882ec310093",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "llama",
+      "question_id": 8,
+      "solver_prompt_version": "v1",
+      "agent_code": "def max_profit(prices):\n    if len(prices) < 2:\n        return 0\n    max_profit = 0\n    min_price = prices[0]\n    for price in prices:\n        min_price = min(min_price, price)\n        profit = price - min_price\n        max_profit = max(max_profit, profit)\n    return max_profit",
+      "results": [
+        {
+          "input": [
+            7,
+            1,
+            5,
+            3,
+            6,
+            4
+          ],
+          "actual": 5,
+          "expected": 5,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            7,
+            6,
+            4,
+            3,
+            1
+          ],
+          "actual": 0,
+          "expected": 0,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            1
+          ],
+          "actual": 0,
+          "expected": 0,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            2,
+            4,
+            1
+          ],
+          "actual": 2,
+          "expected": 2,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            3,
+            3,
+            3
+          ],
+          "actual": 0,
+          "expected": 0,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "actual": 4,
+          "expected": 4,
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 6,
+        "passed": 6,
+        "failed": 0
+      },
+      "runtime_ms": 461.7396630055737,
+      "failure_type": null
+    },
+    {
+      "id": "67e6a08f-d985-4d69-a2e2-bd08fb427bdb",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "gemma",
+      "question_id": 8,
+      "solver_prompt_version": "v1",
+      "agent_code": "def max_profit(prices):\n    \"\"\"\n    Calculates the maximum profit that can be made by buying and selling a stock once.\n    \"\"\"\n    if not prices:\n        return 0\n\n    min_price = prices[0]\n    max_profit = 0\n\n    for price in prices:\n        min_price = min(min_price, price)\n        max_profit = max(max_profit, price - min_price)\n\n    return max_profit",
+      "results": [
+        {
+          "input": [
+            7,
+            1,
+            5,
+            3,
+            6,
+            4
+          ],
+          "actual": 5,
+          "expected": 5,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            7,
+            6,
+            4,
+            3,
+            1
+          ],
+          "actual": 0,
+          "expected": 0,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            1
+          ],
+          "actual": 0,
+          "expected": 0,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            2,
+            4,
+            1
+          ],
+          "actual": 2,
+          "expected": 2,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            3,
+            3,
+            3
+          ],
+          "actual": 0,
+          "expected": 0,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "actual": 4,
+          "expected": 4,
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 6,
+        "passed": 6,
+        "failed": 0
+      },
+      "runtime_ms": 430.349608999677,
+      "failure_type": null
+    },
+    {
+      "id": "6e76eec4-bc5e-4ee2-b145-b07ec53e1fe8",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "llama",
+      "question_id": 9,
+      "solver_prompt_version": "v1",
+      "agent_code": "def max_subarray(nums):\n    if not nums:\n        return 0\n    current_sum = max_sum = nums[0]\n    for num in nums[1:]:\n        current_sum = max(num, current_sum + num)\n        max_sum = max(max_sum, current_sum)\n    return max_sum",
+      "results": [
+        {
+          "input": [
+            -2,
+            1,
+            -3,
+            4,
+            -1,
+            2,
+            1,
+            -5,
+            4
+          ],
+          "actual": 6,
+          "expected": 6,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            1
+          ],
+          "actual": 1,
+          "expected": 1,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            5,
+            4,
+            -1,
+            7,
+            8
+          ],
+          "actual": 23,
+          "expected": 23,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            -3,
+            -1,
+            -2
+          ],
+          "actual": -1,
+          "expected": -1,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            -2,
+            -1
+          ],
+          "actual": -1,
+          "expected": -1,
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 5,
+        "passed": 5,
+        "failed": 0
+      },
+      "runtime_ms": 449.0354919980746,
+      "failure_type": null
+    },
+    {
+      "id": "c3f1b569-2fb0-4a5c-9f3d-f2c756452553",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "gemma",
+      "question_id": 9,
+      "solver_prompt_version": "v1",
+      "agent_code": "def max_subarray(nums):\n    max_so_far = nums[0]\n    current_max = nums[0]\n\n    for i in range(1, len(nums)):\n        current_max = max(nums[i], current_max + nums[i])\n        max_so_far = max(max_so_far, current_max)\n\n    return max_so_far",
+      "results": [
+        {
+          "input": [
+            -2,
+            1,
+            -3,
+            4,
+            -1,
+            2,
+            1,
+            -5,
+            4
+          ],
+          "actual": 6,
+          "expected": 6,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            1
+          ],
+          "actual": 1,
+          "expected": 1,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            5,
+            4,
+            -1,
+            7,
+            8
+          ],
+          "actual": 23,
+          "expected": 23,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            -3,
+            -1,
+            -2
+          ],
+          "actual": -1,
+          "expected": -1,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            -2,
+            -1
+          ],
+          "actual": -1,
+          "expected": -1,
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 5,
+        "passed": 5,
+        "failed": 0
+      },
+      "runtime_ms": 478.3059030014556,
+      "failure_type": null
+    },
+    {
+      "id": "e7de5634-3fc6-43c5-8908-d87b330086f1",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "llama",
+      "question_id": 10,
+      "solver_prompt_version": "v1",
+      "agent_code": "def length_of_longest_substring(s):\n    char_set = set()\n    left = 0\n    max_length = 0\n    \n    for right in range(len(s)):\n        while s[right] in char_set:\n            char_set.remove(s[left])\n            left += 1\n        char_set.add(s[right])\n        max_length = max(max_length, right - left + 1)\n    \n    return max_length",
+      "results": [
+        {
+          "input": "abcabcbb",
+          "actual": 3,
+          "expected": 3,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "bbbbb",
+          "actual": 1,
+          "expected": 1,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "pwwkew",
+          "actual": 3,
+          "expected": 3,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "",
+          "actual": 0,
+          "expected": 0,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "abba",
+          "actual": 2,
+          "expected": 2,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": " ",
+          "actual": 1,
+          "expected": 1,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "dvdf",
+          "actual": 3,
+          "expected": 3,
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 7,
+        "passed": 7,
+        "failed": 0
+      },
+      "runtime_ms": 501.18847301928326,
+      "failure_type": null
+    },
+    {
+      "id": "7f81f7fc-16ee-4d17-be07-18f9a329b78d",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "gemma",
+      "question_id": 10,
+      "solver_prompt_version": "v1",
+      "agent_code": "def length_of_longest_substring(s):\n    \"\"\"\n    Given a string, return the length of the longest contiguous piece of it in which no character appears twice.\n    An empty string has length 0.\n    \"\"\"\n    start = 0\n    end = 0\n    max_length = 0\n    char_index_map = {}\n\n    while end < len(s):\n        char = s[end]\n        if char in char_index_map and char_index_map[char] >= start:\n            start = char_index_map[char] + 1\n        char_index_map[char] = end\n        max_length = max(max_length, end - start + 1)\n        end += 1\n\n    return max_length",
+      "results": [
+        {
+          "input": "abcabcbb",
+          "actual": 3,
+          "expected": 3,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "bbbbb",
+          "actual": 1,
+          "expected": 1,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "pwwkew",
+          "actual": 3,
+          "expected": 3,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "",
+          "actual": 0,
+          "expected": 0,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "abba",
+          "actual": 2,
+          "expected": 2,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": " ",
+          "actual": 1,
+          "expected": 1,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": "dvdf",
+          "actual": 3,
+          "expected": 3,
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 7,
+        "passed": 7,
+        "failed": 0
+      },
+      "runtime_ms": 494.0289040096104,
+      "failure_type": null
+    },
+    {
+      "id": "83cb1cef-dcb3-4529-87c2-b9f1dda2cf74",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "llama",
+      "question_id": 11,
+      "solver_prompt_version": "v1",
+      "agent_code": "def product_except_self(nums):\n    length = len(nums)\n    output = [1] * length\n    left_product = 1\n    \n    for i in range(length):\n        output[i] *= left_product\n        left_product *= nums[i]\n        \n    right_product = 1\n    for i in range(length - 1, -1, -1):\n        output[i] *= right_product\n        right_product *= nums[i]\n        \n    return output",
+      "results": [
+        {
+          "input": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "actual": [
+            24,
+            12,
+            8,
+            6
+          ],
+          "expected": [
+            24,
+            12,
+            8,
+            6
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            -1,
+            1,
+            0,
+            -3,
+            3
+          ],
+          "actual": [
+            0,
+            0,
+            9,
+            0,
+            0
+          ],
+          "expected": [
+            0,
+            0,
+            9,
+            0,
+            0
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            2,
+            3
+          ],
+          "actual": [
+            3,
+            2
+          ],
+          "expected": [
+            3,
+            2
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1
+          ],
+          "expected": [
+            1,
+            1,
+            1
+          ],
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 5,
+        "passed": 5,
+        "failed": 0
+      },
+      "runtime_ms": 424.74716700962745,
+      "failure_type": null
+    },
+    {
+      "id": "8e2b52a0-2cbb-48e4-aa4d-4eea953830c2",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "gemma",
+      "question_id": 11,
+      "solver_prompt_version": "v1",
+      "agent_code": "def product_except_self(nums):\n    n = len(nums)\n    result = [1] * n\n    prefix = 1\n    for i in range(n):\n        result[i] = prefix\n        prefix *= nums[i]\n    postfix = 1\n    for i in range(n - 1, -1, -1):\n        result[i] *= postfix\n        postfix *= nums[i]\n    return result",
+      "results": [
+        {
+          "input": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "actual": [
+            24,
+            12,
+            8,
+            6
+          ],
+          "expected": [
+            24,
+            12,
+            8,
+            6
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            -1,
+            1,
+            0,
+            -3,
+            3
+          ],
+          "actual": [
+            0,
+            0,
+            9,
+            0,
+            0
+          ],
+          "expected": [
+            0,
+            0,
+            9,
+            0,
+            0
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            2,
+            3
+          ],
+          "actual": [
+            3,
+            2
+          ],
+          "expected": [
+            3,
+            2
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "expected": [
+            0,
+            0
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1
+          ],
+          "expected": [
+            1,
+            1,
+            1
+          ],
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 5,
+        "passed": 5,
+        "failed": 0
+      },
+      "runtime_ms": 488.34474800969474,
+      "failure_type": null
+    },
+    {
+      "id": "86161f4d-41c9-421c-bfe5-056ec99f8331",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "llama",
+      "question_id": 12,
+      "solver_prompt_version": "v1",
+      "agent_code": "def coin_change(coins, amount):\n    dp = [float('inf')] * (amount + 1)\n    dp[0] = 0\n    for coin in coins:\n        for i in range(coin, amount + 1):\n            dp[i] = min(dp[i], dp[i - coin] + 1)\n    return dp[amount] if dp[amount] != float('inf') else -1\n\n# usage\ncoins = [1, 2, 5]\namount = 11\nprint(coin_change(coins, amount))",
+      "results": [
+        {
+          "input": [
+            [
+              1,
+              2,
+              5
+            ],
+            11
+          ],
+          "actual": 3,
+          "expected": 3,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              2
+            ],
+            3
+          ],
+          "actual": -1,
+          "expected": -1,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              1
+            ],
+            0
+          ],
+          "actual": 0,
+          "expected": 0,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              2,
+              5,
+              10,
+              1
+            ],
+            27
+          ],
+          "actual": 4,
+          "expected": 4,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              186,
+              419,
+              83,
+              408
+            ],
+            6249
+          ],
+          "actual": 20,
+          "expected": 20,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              3,
+              7
+            ],
+            11
+          ],
+          "actual": -1,
+          "expected": -1,
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 6,
+        "passed": 6,
+        "failed": 0
+      },
+      "runtime_ms": 494.64683400583453,
+      "failure_type": null
+    },
+    {
+      "id": "6ed964ce-e410-4ad2-b17d-726f531e582c",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "gemma",
+      "question_id": 12,
+      "solver_prompt_version": "v1",
+      "agent_code": "def coin_change(coins, amount):\n    \"\"\"\n    Calculates the fewest number of coins needed to make a target amount.\n\n    Args:\n        coins (list): A list of integer coin denominations.\n        amount (int): The target amount.\n\n    Returns:\n        int: The fewest number of coins needed, or -1 if the amount cannot be made.\n    \"\"\"\n    dp = [float('inf')] * (amount + 1)\n    dp[0] = 0\n\n    for coin in coins:\n        for x in range(coin, amount + 1):\n            dp[x] = min(dp[x], dp[x - coin] + 1)\n\n    return dp[amount] if dp[amount] != float('inf') else -1",
+      "results": [
+        {
+          "input": [
+            [
+              1,
+              2,
+              5
+            ],
+            11
+          ],
+          "actual": 3,
+          "expected": 3,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              2
+            ],
+            3
+          ],
+          "actual": -1,
+          "expected": -1,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              1
+            ],
+            0
+          ],
+          "actual": 0,
+          "expected": 0,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              2,
+              5,
+              10,
+              1
+            ],
+            27
+          ],
+          "actual": 4,
+          "expected": 4,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              186,
+              419,
+              83,
+              408
+            ],
+            6249
+          ],
+          "actual": 20,
+          "expected": 20,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              3,
+              7
+            ],
+            11
+          ],
+          "actual": -1,
+          "expected": -1,
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 6,
+        "passed": 6,
+        "failed": 0
+      },
+      "runtime_ms": 447.9315909848083,
+      "failure_type": null
+    },
+    {
+      "id": "860831c1-d355-4e99-91a5-02188ce44b85",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "llama",
+      "question_id": 13,
+      "solver_prompt_version": "v1",
+      "agent_code": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n\n    for current in intervals[1:]:\n        last = merged[-1]\n        if current[0] <= last[1]:\n            merged[-1] = [last[0], max(last[1], current[1])]\n        else:\n            merged.append(current)\n\n    return merged\n\n# Example usage: \n# print(merge_intervals([[1,3],[2,6],[8,10],[15,18]]))\n# print(merge_intervals([[-5, -4], [1, 2], [5, 6], [3, 7]]))",
+      "results": [
+        {
+          "input": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              15,
+              18
+            ]
+          ],
+          "actual": [
+            [
+              1,
+              6
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              15,
+              18
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              6
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              15,
+              18
+            ]
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "actual": [
+            [
+              1,
+              5
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              5
+            ]
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "actual": [
+            [
+              0,
+              4
+            ]
+          ],
+          "expected": [
+            [
+              0,
+              4
+            ]
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "actual": [
+            [
+              1,
+              4
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              4
+            ]
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              5,
+              6
+            ]
+          ],
+          "actual": [
+            [
+              5,
+              6
+            ]
+          ],
+          "expected": [
+            [
+              5,
+              6
+            ]
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              8,
+              10
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              15,
+              18
+            ]
+          ],
+          "actual": [
+            [
+              1,
+              6
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              15,
+              18
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              6
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              15,
+              18
+            ]
+          ],
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 6,
+        "passed": 6,
+        "failed": 0
+      },
+      "runtime_ms": 507.306564017199,
+      "failure_type": null
+    },
+    {
+      "id": "0ec3d0cb-ae29-4e19-95d4-063ccfcfb95a",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "gemma",
+      "question_id": 13,
+      "solver_prompt_version": "v1",
+      "agent_code": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n\n    for interval in intervals[1:]:\n        if interval[0] <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], interval[1])\n        else:\n            merged.append(interval)\n\n    return merged",
+      "results": [
+        {
+          "input": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              15,
+              18
+            ]
+          ],
+          "actual": [
+            [
+              1,
+              6
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              15,
+              18
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              6
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              15,
+              18
+            ]
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "actual": [
+            [
+              1,
+              5
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              5
+            ]
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "actual": [
+            [
+              0,
+              4
+            ]
+          ],
+          "expected": [
+            [
+              0,
+              4
+            ]
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "actual": [
+            [
+              1,
+              4
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              4
+            ]
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              5,
+              6
+            ]
+          ],
+          "actual": [
+            [
+              5,
+              6
+            ]
+          ],
+          "expected": [
+            [
+              5,
+              6
+            ]
+          ],
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              8,
+              10
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              15,
+              18
+            ]
+          ],
+          "actual": [
+            [
+              1,
+              6
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              15,
+              18
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              6
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              15,
+              18
+            ]
+          ],
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 6,
+        "passed": 6,
+        "failed": 0
+      },
+      "runtime_ms": 489.24347301363014,
+      "failure_type": null
+    },
+    {
+      "id": "ed8dc917-5880-47d8-8269-e38617d9b43b",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "llama",
+      "question_id": 14,
+      "solver_prompt_version": "v1",
+      "agent_code": "def max_area(heights):\n    left, right = 0, len(heights) - 1\n    max_area = 0\n    while left < right:\n        area = (right - left) * min(heights[left], heights[right])\n        max_area = max(max_area, area)\n        if heights[left] < heights[right]:\n            left += 1\n        else:\n            right -= 1\n    return max_area",
+      "results": [
+        {
+          "input": [
+            1,
+            8,
+            6,
+            2,
+            5,
+            4,
+            8,
+            3,
+            7
+          ],
+          "actual": 49,
+          "expected": 49,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            1,
+            1
+          ],
+          "actual": 1,
+          "expected": 1,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            4,
+            3,
+            2,
+            1,
+            4
+          ],
+          "actual": 16,
+          "expected": 16,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            1,
+            2,
+            1
+          ],
+          "actual": 2,
+          "expected": 2,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            2,
+            3,
+            10,
+            5,
+            7,
+            8,
+            9
+          ],
+          "actual": 36,
+          "expected": 36,
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 5,
+        "passed": 5,
+        "failed": 0
+      },
+      "runtime_ms": 493.80021399701945,
+      "failure_type": null
+    },
+    {
+      "id": "4317e390-e89e-43a8-a237-f8d17e137069",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "gemma",
+      "question_id": 14,
+      "solver_prompt_version": "v1",
+      "agent_code": "def max_area(heights):\n    \"\"\"\n    Calculates the maximum area of a container formed by vertical lines.\n    \"\"\"\n    left = 0\n    right = len(heights) - 1\n    max_area = 0\n\n    while left < right:\n        width = right - left\n        height = min(heights[left], heights[right])\n        area = width * height\n        max_area = max(max_area, area)\n\n        if heights[left] < heights[right]:\n            left += 1\n        else:\n            right -= 1\n\n    return max_area",
+      "results": [
+        {
+          "input": [
+            1,
+            8,
+            6,
+            2,
+            5,
+            4,
+            8,
+            3,
+            7
+          ],
+          "actual": 49,
+          "expected": 49,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            1,
+            1
+          ],
+          "actual": 1,
+          "expected": 1,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            4,
+            3,
+            2,
+            1,
+            4
+          ],
+          "actual": 16,
+          "expected": 16,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            1,
+            2,
+            1
+          ],
+          "actual": 2,
+          "expected": 2,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            2,
+            3,
+            10,
+            5,
+            7,
+            8,
+            9
+          ],
+          "actual": 36,
+          "expected": 36,
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 5,
+        "passed": 5,
+        "failed": 0
+      },
+      "runtime_ms": 420.7891260157339,
+      "failure_type": null
+    },
+    {
+      "id": "86cdb9f3-6e71-450d-87ab-1d97203b2718",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "llama",
+      "question_id": 15,
+      "solver_prompt_version": "v1",
+      "agent_code": "def num_islands(grid):\n    if not grid:\n        return 0\n    \n    count = 0\n    for i in range(len(grid)):\n        for j in range(len(grid[0])):\n            if grid[i][j] == '1':\n                dfs(grid, i, j)\n                count += 1\n    return count\n\ndef dfs(grid, i, j):\n    if i<0 or j<0 or i>=len(grid) or j>=len(grid[0]) or grid[i][j] != '1':\n        return\n    grid[i][j] = '#'\n    dfs(grid, i+1, j)\n    dfs(grid, i-1, j)\n    dfs(grid, i, j+1)\n    dfs(grid, i, j-1)",
+      "results": [
+        {
+          "input": [
+            [
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "actual": 0,
+          "expected": 1,
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ]
+          ],
+          "actual": 0,
+          "expected": 3,
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            [
+              0
+            ]
+          ],
+          "actual": 0,
+          "expected": 0,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              1
+            ]
+          ],
+          "actual": 0,
+          "expected": 1,
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ]
+          ],
+          "actual": 0,
+          "expected": 5,
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "actual": 0,
+          "expected": 0,
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 6,
+        "passed": 2,
+        "failed": 4
+      },
+      "runtime_ms": 535.3461549966596,
+      "failure_type": "wrong_answer"
+    },
+    {
+      "id": "3f3c3ee6-66c5-4252-9d79-be015fad68f4",
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "model_id": "gemma",
+      "question_id": 15,
+      "solver_prompt_version": "v1",
+      "agent_code": "def num_islands(grid):\n    if not grid:\n        return 0\n\n    rows, cols = len(grid), len(grid[0])\n    num_islands = 0\n\n    def dfs(row, col):\n        if row < 0 or row >= rows or col < 0 or col >= cols or grid[row][col] == '0':\n            return\n\n        grid[row][col] = '0'  # Mark as visited\n\n        # Explore adjacent cells\n        dfs(row + 1, col)\n        dfs(row - 1, col)\n        dfs(row, col + 1)\n        dfs(row, col - 1)\n\n    for i in range(rows):\n        for j in range(cols):\n            if grid[i][j] == '1':\n                num_islands += 1\n                dfs(i, j)\n\n    return num_islands",
+      "results": [
+        {
+          "input": [
+            [
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "actual": 0,
+          "expected": 1,
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ]
+          ],
+          "actual": 0,
+          "expected": 3,
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            [
+              0
+            ]
+          ],
+          "actual": 0,
+          "expected": 0,
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              1
+            ]
+          ],
+          "actual": 0,
+          "expected": 1,
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ]
+          ],
+          "actual": 0,
+          "expected": 5,
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "actual": 0,
+          "expected": 0,
+          "error": null,
+          "passed": true
+        }
+      ],
+      "test_summary": {
+        "total_tests": 6,
+        "passed": 2,
+        "failed": 4
+      },
+      "runtime_ms": 549.582392006414,
+      "failure_type": "wrong_answer"
+    }
+  ],
+  "scores": [
+    {
+      "evaluation_id": "4edb3558-11b2-431e-b9b6-76ba005e8cd0",
+      "problem_score": 0.9097493643988854,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 451.2531780055724
+    },
+    {
+      "evaluation_id": "8e589464-bb69-40ef-ba80-9247a09454ab",
+      "problem_score": 0.9106404690013732,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 446.7976549931336
+    },
+    {
+      "evaluation_id": "f3a1a4ff-feb7-43f1-8528-54df64a78ad9",
+      "problem_score": 0.8473839821992442,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 763.080089003779
+    },
+    {
+      "evaluation_id": "e7d03549-de90-4d3a-abb3-ad0472042714",
+      "problem_score": 0.888297594198957,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 558.5120290052146
+    },
+    {
+      "evaluation_id": "50bb911b-229a-4c6a-8722-21497af39f41",
+      "problem_score": 0.8984595517977141,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 507.7022410114296
+    },
+    {
+      "evaluation_id": "8670a33b-0319-4852-a06d-e609834cd420",
+      "problem_score": 0.9093378383957315,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 453.3108080213424
+    },
+    {
+      "evaluation_id": "ed56c0e3-fb2f-4821-971a-e4aa0a91f343",
+      "problem_score": 0.6601719628041609,
+      "pass_rate": 0.5,
+      "execution_success": 1.0,
+      "runtime_ms": 474.14018597919494
+    },
+    {
+      "evaluation_id": "a766da6f-e4bf-4d6b-be7a-cbd5f65d0be0",
+      "problem_score": 0.9075648961996193,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 462.175519001903
+    },
+    {
+      "evaluation_id": "950a8d1e-f320-4c45-906e-b1688f603f80",
+      "problem_score": 0.6533086490014102,
+      "pass_rate": 0.5,
+      "execution_success": 1.0,
+      "runtime_ms": 508.45675499294885
+    },
+    {
+      "evaluation_id": "db8951dc-6925-4aee-afd9-52fca2944242",
+      "problem_score": 0.910472458397271,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 447.63770801364444
+    },
+    {
+      "evaluation_id": "3bca1466-b778-4964-aa4a-b8d14345163d",
+      "problem_score": 0.9125831558019853,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 437.08422099007294
+    },
+    {
+      "evaluation_id": "8b71bed8-b6f0-46fb-854e-c77cb568ffd5",
+      "problem_score": 0.9047028144006617,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 476.4859279966913
+    },
+    {
+      "evaluation_id": "585c6548-255e-4417-bc23-ab9f590fee1d",
+      "problem_score": 0.8972613607998937,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 513.6931960005313
+    },
+    {
+      "evaluation_id": "0008ea48-4f32-444d-a25d-d8102610f1d1",
+      "problem_score": 0.9104895498021506,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 447.5522509892471
+    },
+    {
+      "evaluation_id": "c2636df9-b3fd-4224-b10a-c882ec310093",
+      "problem_score": 0.9076520673988853,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 461.7396630055737
+    },
+    {
+      "evaluation_id": "67e6a08f-d985-4d69-a2e2-bd08fb427bdb",
+      "problem_score": 0.9139300782000646,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 430.349608999677
+    },
+    {
+      "evaluation_id": "6e76eec4-bc5e-4ee2-b145-b07ec53e1fe8",
+      "problem_score": 0.910192901600385,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 449.0354919980746
+    },
+    {
+      "evaluation_id": "c3f1b569-2fb0-4a5c-9f3d-f2c756452553",
+      "problem_score": 0.9043388193997088,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 478.3059030014556
+    },
+    {
+      "evaluation_id": "e7de5634-3fc6-43c5-8908-d87b330086f1",
+      "problem_score": 0.8997623053961433,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 501.18847301928326
+    },
+    {
+      "evaluation_id": "7f81f7fc-16ee-4d17-be07-18f9a329b78d",
+      "problem_score": 0.9011942191980779,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 494.0289040096104
+    },
+    {
+      "evaluation_id": "83cb1cef-dcb3-4529-87c2-b9f1dda2cf74",
+      "problem_score": 0.9150505665980744,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 424.74716700962745
+    },
+    {
+      "evaluation_id": "8e2b52a0-2cbb-48e4-aa4d-4eea953830c2",
+      "problem_score": 0.9023310503980609,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 488.34474800969474
+    },
+    {
+      "evaluation_id": "86161f4d-41c9-421c-bfe5-056ec99f8331",
+      "problem_score": 0.901070633198833,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 494.64683400583453
+    },
+    {
+      "evaluation_id": "6ed964ce-e410-4ad2-b17d-726f531e582c",
+      "problem_score": 0.9104136818030383,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 447.9315909848083
+    },
+    {
+      "evaluation_id": "860831c1-d355-4e99-91a5-02188ce44b85",
+      "problem_score": 0.8985386871965602,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 507.306564017199
+    },
+    {
+      "evaluation_id": "0ec3d0cb-ae29-4e19-95d4-063ccfcfb95a",
+      "problem_score": 0.902151305397274,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 489.24347301363014
+    },
+    {
+      "evaluation_id": "ed8dc917-5880-47d8-8269-e38617d9b43b",
+      "problem_score": 0.901239957200596,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 493.80021399701945
+    },
+    {
+      "evaluation_id": "4317e390-e89e-43a8-a237-f8d17e137069",
+      "problem_score": 0.9158421747968531,
+      "pass_rate": 1.0,
+      "execution_success": 1.0,
+      "runtime_ms": 420.7891260157339
+    },
+    {
+      "evaluation_id": "86cdb9f3-6e71-450d-87ab-1d97203b2718",
+      "problem_score": 0.5662641023340014,
+      "pass_rate": 0.3333,
+      "execution_success": 1.0,
+      "runtime_ms": 535.3461549966596
+    },
+    {
+      "evaluation_id": "3f3c3ee6-66c5-4252-9d79-be015fad68f4",
+      "problem_score": 0.5634168549320505,
+      "pass_rate": 0.3333,
+      "execution_success": 1.0,
+      "runtime_ms": 549.582392006414
+    }
+  ],
+  "judgments": [
+    {
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "question_id": 1,
+      "response_a_id": "8e589464-bb69-40ef-ba80-9247a09454ab",
+      "response_b_id": "4edb3558-11b2-431e-b9b6-76ba005e8cd0",
+      "winner_response_id": "4edb3558-11b2-431e-b9b6-76ba005e8cd0",
+      "judge_model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "judge_prompt_version": "v1",
+      "confidence": 0.95,
+      "reason": "Response B is more concise and easier to read, while maintaining the same efficiency.",
+      "error": null
+    },
+    {
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "question_id": 2,
+      "response_a_id": "e7d03549-de90-4d3a-abb3-ad0472042714",
+      "response_b_id": "f3a1a4ff-feb7-43f1-8528-54df64a78ad9",
+      "winner_response_id": "f3a1a4ff-feb7-43f1-8528-54df64a78ad9",
+      "judge_model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "judge_prompt_version": "v1",
+      "confidence": 0.95,
+      "reason": "Response B uses the Boyer-Moore Voting Algorithm, which is more efficient in terms of both time and space complexity. It has O(n) time complexity and O(1) space complexity, whereas Response A has O(n) time complexity but O(n) space complexity due to the use of a dictionary.",
+      "error": null
+    },
+    {
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "question_id": 3,
+      "response_a_id": "8670a33b-0319-4852-a06d-e609834cd420",
+      "response_b_id": "50bb911b-229a-4c6a-8722-21497af39f41",
+      "winner_response_id": "8670a33b-0319-4852-a06d-e609834cd420",
+      "judge_model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "judge_prompt_version": "v1",
+      "confidence": 0.95,
+      "reason": "Both solutions are identical and thus have the same algorithmic clarity, efficiency, and implementation quality. However, Response A includes a docstring that provides a brief description of the function, which enhances code readability and maintainability.",
+      "error": null
+    },
+    {
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "question_id": 6,
+      "response_a_id": "3bca1466-b778-4964-aa4a-b8d14345163d",
+      "response_b_id": "8b71bed8-b6f0-46fb-854e-c77cb568ffd5",
+      "winner_response_id": "8b71bed8-b6f0-46fb-854e-c77cb568ffd5",
+      "judge_model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "judge_prompt_version": "v1",
+      "confidence": 0.95,
+      "reason": "Response B is slightly more efficient due to avoiding the unnecessary sorting step. It also has clearer variable naming (complement vs target - num) and maintains the same algorithmic clarity and implementation quality.",
+      "error": null
+    },
+    {
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "question_id": 7,
+      "response_a_id": "0008ea48-4f32-444d-a25d-d8102610f1d1",
+      "response_b_id": "585c6548-255e-4417-bc23-ab9f590fee1d",
+      "winner_response_id": "0008ea48-4f32-444d-a25d-d8102610f1d1",
+      "judge_model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "judge_prompt_version": "v1",
+      "confidence": 0.9,
+      "reason": "Response A has clearer algorithmic logic by directly checking if the character is a closing bracket and then validating it against the stack's top element. Response B appends opening brackets to the stack without checking if they are indeed opening brackets, which can be less intuitive.",
+      "error": null
+    },
+    {
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "question_id": 8,
+      "response_a_id": "67e6a08f-d985-4d69-a2e2-bd08fb427bdb",
+      "response_b_id": "c2636df9-b3fd-4224-b10a-c882ec310093",
+      "winner_response_id": "67e6a08f-d985-4d69-a2e2-bd08fb427bdb",
+      "judge_model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "judge_prompt_version": "v1",
+      "confidence": 0.95,
+      "reason": "Response A is slightly more clear in its initial check for an empty list and includes a docstring explaining the function's purpose.",
+      "error": null
+    },
+    {
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "question_id": 9,
+      "response_a_id": "c3f1b569-2fb0-4a5c-9f3d-f2c756452553",
+      "response_b_id": "6e76eec4-bc5e-4ee2-b145-b07ec53e1fe8",
+      "winner_response_id": "6e76eec4-bc5e-4ee2-b145-b07ec53e1fe8",
+      "judge_model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "judge_prompt_version": "v1",
+      "confidence": 0.95,
+      "reason": "Response B includes an explicit check for an empty list, which handles an edge case not considered in Response A. This improves implementation quality without affecting algorithmic clarity or efficiency.",
+      "error": null
+    },
+    {
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "question_id": 10,
+      "response_a_id": "7f81f7fc-16ee-4d17-be07-18f9a329b78d",
+      "response_b_id": "e7de5634-3fc6-43c5-8908-d87b330086f1",
+      "winner_response_id": "7f81f7fc-16ee-4d17-be07-18f9a329b78d",
+      "judge_model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "judge_prompt_version": "v1",
+      "confidence": 0.85,
+      "reason": "Response A uses a dictionary to track character indices, which provides more clarity in understanding the position updates when a repeated character is found. Response B uses a set and nested loops, which can be less intuitive.",
+      "error": null
+    },
+    {
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "question_id": 11,
+      "response_a_id": "83cb1cef-dcb3-4529-87c2-b9f1dda2cf74",
+      "response_b_id": "8e2b52a0-2cbb-48e4-aa4d-4eea953830c2",
+      "winner_response_id": "83cb1cef-dcb3-4529-87c2-b9f1dda2cf74",
+      "judge_model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "judge_prompt_version": "v1",
+      "confidence": 0.85,
+      "reason": "Response A uses more descriptive variable names (left_product and right_product) which improve algorithmic clarity compared to the less descriptive names (prefix and postfix) in Response B.",
+      "error": null
+    },
+    {
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "question_id": 12,
+      "response_a_id": "86161f4d-41c9-421c-bfe5-056ec99f8331",
+      "response_b_id": "6ed964ce-e410-4ad2-b17d-726f531e582c",
+      "winner_response_id": "6ed964ce-e410-4ad2-b17d-726f531e582c",
+      "judge_model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "judge_prompt_version": "v1",
+      "confidence": 0.95,
+      "reason": "Response B includes a detailed docstring explaining the function's purpose, arguments, and return value, enhancing algorithmic clarity without affecting efficiency or implementation quality.",
+      "error": null
+    },
+    {
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "question_id": 13,
+      "response_a_id": "0ec3d0cb-ae29-4e19-95d4-063ccfcfb95a",
+      "response_b_id": "860831c1-d355-4e99-91a5-02188ce44b85",
+      "winner_response_id": "0ec3d0cb-ae29-4e19-95d4-063ccfcfb95a",
+      "judge_model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "judge_prompt_version": "v1",
+      "confidence": 0.9,
+      "reason": "Response A has slightly clearer algorithmic clarity due to more straightforward variable naming and less redundancy in updating the merged interval.",
+      "error": null
+    },
+    {
+      "run_id": "2c25a4c7-dbae-47b3-b170-9ead8455a7a6",
+      "question_id": 14,
+      "response_a_id": "4317e390-e89e-43a8-a237-f8d17e137069",
+      "response_b_id": "ed8dc917-5880-47d8-8269-e38617d9b43b",
+      "winner_response_id": "4317e390-e89e-43a8-a237-f8d17e137069",
+      "judge_model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "judge_prompt_version": "v1",
+      "confidence": 0.85,
+      "reason": "Response A is more clear due to additional comments explaining the purpose of the function and variables, making it easier to understand for someone reading the code.",
+      "error": null
+    }
+  ]
+}

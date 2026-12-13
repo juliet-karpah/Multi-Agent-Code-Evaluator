@@ -3,18 +3,19 @@ version: v1
 models:
   source: infra/models/registry
   selected:
-    - QWEN
-    - MISTRAL
+    - LLAMA
+    - GEMMA
 
 solver:
   prompt_version: v1
 
 questions:
+  name: questions_v1
   version: v1
-  file: backend/app/data/questions.json
+  file: Backend/data/questions_v1.json
   filter:
-    difficulty: ["easy","medium"]
-    topics: ["arrays", "strings"]
+    difficulty: ["easy", "medium"]
+    category: ["array", "string", "dp", "graph"]
 
 scoring:
   version: v1

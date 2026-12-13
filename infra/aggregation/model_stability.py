@@ -18,7 +18,7 @@ def normalize(x):
     """
     return max(0.0, min(1.0, x))
 
-def aggregrate_dimension_scoring(problem_scores):
+def aggregate_dimension_scoring(problem_scores):
     """
     Dimension scoring for one model for ALL questions.
     """
@@ -32,14 +32,15 @@ def aggregrate_dimension_scoring(problem_scores):
     problem_scores_only = [score["problem_score"] for score in problem_scores]
     runtimes = [score["runtime_ms"] for score in problem_scores]
     pass_rates = [score["pass_rate"] for score in problem_scores]
-    exec_failures = [score["execution_success"] for score in problem_scores]
+    exec_successes = [score["execution_success"] for score in problem_scores]
 
     mean_problem_score = float(np.mean(problem_scores_only))
     mean_runtime = float(np.mean(runtimes))
 
     runtime_std = np.std(runtimes)
     pass_rate_std = np.std(pass_rates)
-    timeout_rate = np.mean(exec_failures)
+    # Share of questions where the code raised an error or crashed (1 - success rate).
+    timeout_rate = 1 - float(np.mean(exec_successes))
 
 
     stability = normalize(
