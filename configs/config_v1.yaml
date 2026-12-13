@@ -3,9 +3,8 @@ version: v1
 models:
   source: infra/models/registry
   selected:
-    - QWEN
-    - MISTRAL
-    - DEEPSEEK
+    - LLAMA
+    - GEMMA
 
 solver:
   prompt_version: v1
@@ -16,7 +15,7 @@ questions:
   file: Backend/data/questions_v1.json
   filter:
     difficulty: ["easy", "medium"]
-    category: ["array", "string", "dp"]
+    category: ["array", "string", "dp", "graph"]
 
 scoring:
   version: v1

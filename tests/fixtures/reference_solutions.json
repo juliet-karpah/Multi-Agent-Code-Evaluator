@@ -1,0 +1,17 @@
+{
+  "1": "def is_palindrome(s):\n    cleaned = [c.lower() for c in s if c.isalnum()]\n    return cleaned == cleaned[::-1]",
+  "2": "def majority_element(nums):\n    candidate, count = None, 0\n    for n in nums:\n        if count == 0:\n            candidate = n\n        count += 1 if n == candidate else -1\n    return candidate",
+  "3": "def contains_duplicate(nums):\n    return len(set(nums)) != len(nums)",
+  "4": "def longest_palindrome(s):\n    from collections import Counter\n    counts = Counter(s).values()\n    length = sum(c // 2 * 2 for c in counts)\n    return length + (1 if any(c % 2 for c in counts) else 0)",
+  "5": "def climb_stairs(n):\n    a, b = 1, 1\n    for _ in range(n - 1):\n        a, b = b, a + b\n    return b",
+  "6": "def two_sum(nums, target):\n    seen = {}\n    for i, n in enumerate(nums):\n        if target - n in seen:\n            return [seen[target - n], i]\n        seen[n] = i",
+  "7": "def is_valid(s):\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n    for c in s:\n        if c in pairs:\n            if not stack or stack.pop() != pairs[c]:\n                return False\n        else:\n            stack.append(c)\n    return not stack",
+  "8": "def max_profit(prices):\n    best, low = 0, float(\"inf\")\n    for p in prices:\n        low = min(low, p)\n        best = max(best, p - low)\n    return best",
+  "9": "def max_subarray(nums):\n    best = cur = nums[0]\n    for n in nums[1:]:\n        cur = max(n, cur + n)\n        best = max(best, cur)\n    return best",
+  "10": "def length_of_longest_substring(s):\n    last, start, best = {}, 0, 0\n    for i, c in enumerate(s):\n        if c in last and last[c] >= start:\n            start = last[c] + 1\n        last[c] = i\n        best = max(best, i - start + 1)\n    return best",
+  "11": "def product_except_self(nums):\n    n = len(nums)\n    out = [1] * n\n    left = 1\n    for i in range(n):\n        out[i] = left\n        left *= nums[i]\n    right = 1\n    for i in range(n - 1, -1, -1):\n        out[i] *= right\n        right *= nums[i]\n    return out",
+  "12": "def coin_change(coins, amount):\n    INF = amount + 1\n    dp = [0] + [INF] * amount\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a:\n                dp[a] = min(dp[a], dp[a - c] + 1)\n    return dp[amount] if dp[amount] != INF else -1",
+  "13": "def merge_intervals(intervals):\n    out = []\n    for start, end in sorted(intervals):\n        if out and start <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], end)\n        else:\n            out.append([start, end])\n    return out",
+  "14": "def max_area(heights):\n    i, j, best = 0, len(heights) - 1, 0\n    while i < j:\n        best = max(best, min(heights[i], heights[j]) * (j - i))\n        if heights[i] < heights[j]:\n            i += 1\n        else:\n            j -= 1\n    return best",
+  "15": "def num_islands(grid):\n    rows, cols = len(grid), len(grid[0])\n    seen = set()\n    def sink(r, c):\n        stack = [(r, c)]\n        while stack:\n            r, c = stack.pop()\n            if (r, c) in seen or not (0 <= r < rows and 0 <= c < cols) or grid[r][c] != 1:\n                continue\n            seen.add((r, c))\n            stack += [(r+1, c), (r-1, c), (r, c+1), (r, c-1)]\n    count = 0\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == 1 and (r, c) not in seen:\n                count += 1\n                sink(r, c)\n    return count"
+}

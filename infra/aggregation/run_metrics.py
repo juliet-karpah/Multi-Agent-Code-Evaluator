@@ -5,7 +5,10 @@ import numpy as np
 
 from infra.aggregation.model_stability import aggregate_dimension_scoring
 
-FAILURE_TYPES = ["wrong_answer", "runtime_error", "timeout", "crash", "no_code", "model_error"]
+FAILURE_TYPES = [
+    "wrong_answer", "runtime_error", "timeout", "crash",
+    "no_code", "syntax_error", "missing_function", "model_error",
+]
 
 
 def judge_win_rates(judgments):

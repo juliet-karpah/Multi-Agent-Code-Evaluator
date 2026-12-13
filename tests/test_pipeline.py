@@ -14,17 +14,15 @@ from Backend.util.questions import load_question, load_questions
 
 MAJORITY = load_question(2)
 
-GOOD = "```python\ndef majority(nums):\n    return max(set(nums), key=nums.count)\n```\nExplanation"
-WRONG = "```python\ndef majority(nums):\n    return 0\n```"
-RAISES = "```python\ndef majority(nums):\n    raise ValueError('boom')\n```"
-LOOPS = "```python\ndef majority(nums):\n    while True:\n        pass\n```"
+GOOD = "```python\ndef majority_element(nums):\n    return max(set(nums), key=nums.count)\n```\nExplanation"
+WRONG = "```python\ndef majority_element(nums):\n    return 0\n```"
+RAISES = "```python\ndef majority_element(nums):\n    raise ValueError('boom')\n```"
+LOOPS = "```python\ndef majority_element(nums):\n    while True:\n        pass\n```"
 
 
 def test_extract_code_and_function_name():
     assert evaluation.extract_code("text\n```python\nx = 1\n```\nmore") == "x = 1"
     assert evaluation.extract_code("def f(): pass") == "def f(): pass"
-    assert evaluation.extract_function_name("import os\ndef a(): pass\ndef b(): pass") == "a"
-    assert evaluation.extract_function_name("not python (") is None
 
 
 def test_list_input_is_passed_as_one_argument():
@@ -37,6 +35,8 @@ def test_failure_types(monkeypatch):
     assert evaluation.evaluate_response(WRONG, MAJORITY)["failure_type"] == "wrong_answer"
     assert evaluation.evaluate_response(RAISES, MAJORITY)["failure_type"] == "runtime_error"
     assert evaluation.evaluate_response("no code here", MAJORITY)["failure_type"] == "no_code"
+    assert evaluation.evaluate_response("```python\ndef majority_element(nums:\n```", MAJORITY)["failure_type"] == "syntax_error"
+    assert evaluation.evaluate_response("```python\ndef other(nums):\n    return 1\n```", MAJORITY)["failure_type"] == "missing_function"
     monkeypatch.setattr(sandbox_runner, "TIME_LIMIT", 1)
     assert evaluation.evaluate_response(LOOPS, MAJORITY)["failure_type"] == "timeout"
 
@@ -67,7 +67,7 @@ class FakeClient(ModelClient):
 def make_config():
     return {
         "version": "test",
-        "models": {"selected": ["QWEN", "MISTRAL", "DEEPSEEK"]},
+        "models": {"selected": ["GEMMA", "LLAMA"]},
         "solver": {"prompt_version": "v1"},
         "questions": {
             "name": "questions_v1",
@@ -85,31 +85,39 @@ def test_config_paths_and_filters_match_the_data():
     validate_config(config)
     q = config["questions"]
     assert len(load_questions(q["file"], q["filter"])) == len(load_questions())
-    assert len(model_map(config["models"]["selected"])) == 3
+    assert len(model_map(config["models"]["selected"])) == 2
 
 
 def test_end_to_end_run():
-    ids = model_map(["QWEN", "MISTRAL", "DEEPSEEK"])
-    client = FakeClient(
-        {ids["qwen"]: GOOD, ids["mistral"]: GOOD, ids["deepseek"]: RuntimeError("api down")}
-    )
+    ids = model_map(["GEMMA", "LLAMA"])
+    client = FakeClient({ids["gemma"]: GOOD, ids["llama"]: GOOD})
     store = ResultsStore()
     result = asyncio.run(run_experiment(make_config(), client, store))
 
-    assert len(store.raw_evaluations) == 3 and len(store.problem_scores) == 3
-    assert len({r["id"] for r in store.raw_evaluations}) == 3  # one id per answer
-
-    # only the two correct answers are judged; the failed one is not
-    assert len(store.judge_evaluations) == 1
+    assert len(store.raw_evaluations) == 2 and len(store.problem_scores) == 2
+    assert len({r["id"] for r in store.raw_evaluations}) == 2   # one id per answer
+    assert len(store.judge_evaluations) == 1                    # one pair to judge
     assert store.judge_evaluations[0]["winner_response_id"] is not None
 
     by_model = result["by_model"]
-    assert by_model["qwen"]["fully_correct"] == 1.0
-    assert by_model["deepseek"]["failures"]["model_error"] == 1
-    wins = sum(d["judge"]["wins"] for d in by_model.values() if d["judge"])
-    assert wins == 1
-    assert result["flat"]["qwen.pass_rate"] == 1.0
-    assert result["flat"]["deepseek.failures.model_error"] == 1.0
+    assert by_model["gemma"]["fully_correct"] == 1.0
+    assert by_model["llama"]["fully_correct"] == 1.0
+    assert sum(d["judge"]["wins"] for d in by_model.values() if d["judge"]) == 1
+    assert result["flat"]["gemma.pass_rate"] == 1.0
+
+
+def test_one_model_failing_does_not_stop_the_run():
+    ids = model_map(["GEMMA", "LLAMA"])
+    client = FakeClient({ids["gemma"]: GOOD, ids["llama"]: RuntimeError("api down")})
+    store = ResultsStore()
+    result = asyncio.run(run_experiment(make_config(), client, store))
+
+    assert len(store.raw_evaluations) == 2        # the failed answer is still recorded
+    assert store.judge_evaluations == []          # nothing to compare
+    by_model = result["by_model"]
+    assert by_model["gemma"]["fully_correct"] == 1.0
+    assert by_model["llama"]["failures"]["model_error"] == 1
+    assert by_model["llama"]["fully_correct"] == 0.0
 
 
 def test_report_is_built_from_stored_results(tmp_path):
@@ -118,10 +126,10 @@ def test_report_is_built_from_stored_results(tmp_path):
     lo, hi = wilson_interval(5, 5)
     assert 0.5 < lo < 1.0 and hi == 1.0
 
-    ids = model_map(["QWEN", "MISTRAL"])
-    client = FakeClient({ids["qwen"]: GOOD, ids["mistral"]: WRONG})
+    ids = model_map(["GEMMA", "LLAMA"])
+    client = FakeClient({ids["gemma"]: GOOD, ids["llama"]: WRONG})
     config = make_config()
-    config["models"]["selected"] = ["QWEN", "MISTRAL"]
+    config["models"]["selected"] = ["GEMMA", "LLAMA"]
     store = ResultsStore()
     result = asyncio.run(run_experiment(config, client, store))
 
@@ -130,7 +138,7 @@ def test_report_is_built_from_stored_results(tmp_path):
     data = ResultsStore.load_run_data(saved)
     path = build_report(result["run_id"], data, {2: "Majority Element"}, tmp_path)
     text = path.read_text()
-    assert "Majority Element" in text and "| qwen |" in text
+    assert "Majority Element" in text and "| gemma |" in text
     assert (path.parent / "pass_rate.png").exists() and (path.parent / "failures.png").exists()
 
 

@@ -16,18 +16,6 @@ def extract_code(response):
     return (match.group(1) if match else response).strip()
 
 
-def extract_function_name(agent_code):
-    """Name of the first top-level function in the code, or None."""
-    try:
-        tree = ast.parse(agent_code)
-    except SyntaxError:
-        return None
-    for node in tree.body:
-        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-            return node.name
-    return None
-
-
 class SandboxOutputError(Exception):
     pass
 
@@ -86,12 +74,34 @@ def evaluate_response(output, question):
 
     Returns a dict with results, test_summary, runtime_ms, agent_code, failure_type
     (None when every test passed) and error. Never raises for a bad submission.
+
+    Failure types decided before the sandbox runs:
+      no_code          the reply has no code block and does not parse as Python
+      syntax_error     there is a code block, but it does not parse
+      missing_function the code parses but has no top-level function with the
+                       name the question asks for
     """
     code = extract_code(output)
-    function_name = extract_function_name(code)
-    if not function_name:
-        failed = _failed_result("no_code", "no function definition found")
-        failed["agent_code"] = output
+    function_name = question["function_name"]
+
+    try:
+        tree = ast.parse(code)
+    except SyntaxError as e:
+        had_code_block = bool(CODE_BLOCK.search(output))
+        failed = _failed_result("syntax_error" if had_code_block else "no_code", str(e))
+        failed["agent_code"] = code if had_code_block else output
+        return failed
+
+    defined = {
+        node.name
+        for node in tree.body
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+    }
+    if function_name not in defined:
+        failed = _failed_result(
+            "missing_function", f"no top-level function named {function_name}"
+        )
+        failed["agent_code"] = code
         return failed
 
     tests = question["tests"]
@@ -148,7 +158,7 @@ async def run_evaluation(*, question, models, client, prompt_version, run_id, st
     """
     system_prompt = load_prompt("solver", prompt_version, "system")
     user_prompt = (
-        f"Problem:\nTitle: {question['title']}\nDescription: {question['description']}\n"
+        f"Problem:\nTitle: {question['title']}\nDescription: {question['description']}\n name the function {question['function_name']}"
     )
     prompt = f"{system_prompt}\n\n{user_prompt}"
 
