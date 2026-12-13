@@ -92,8 +92,37 @@ Python, Docker, Hugging Face Inference API, MLflow, GitHub Actions
 - [x] Config-driven CLI runs
 - [x] Run-level metrics logged to MLflow
 - [x] Results report (tables and charts)
-- [ ] Larger question set (currently 5 seed questions)
 - [x] CI check against saved model responses
+
+## Results
+
+One run of 15 algorithm problems (Easy to Medium). Solvers are small open models, and a larger model judges the pairs where both solvers were fully correct.
+
+| Role | Model |
+|---|---|
+| Solver | Gemma-3-12B |
+| Solver | Llama-3.1-8B |
+| Judge | Qwen2.5-Coder-32B-Instruct |
+
+| Model | Fully correct | Mean pass rate | Final score | Judge win rate |
+|---|---|---|---|---|
+| Gemma | 14/15 (93%) | 0.96 | 0.85 | 8/12 |
+| Llama | 12/15 (80%) | 0.89 | 0.82 | 4/12 |
+
+![Fully correct rate](docs/results/run-2c25a4c7-dbae-47b3-b170-9ead8455a7a6/pass_rate.png)
+![Failures by type](docs/results/run-2c25a4c7-dbae-47b3-b170-9ead8455a7a6/failures.png)
+![Judge win rates](docs/results/run-2c25a4c7-dbae-47b3-b170-9ead8455a7a6/judge_win_rates.png)
+
+**Failures:** every failure was a `wrong_answer` (Gemma 1, Llama 3). There were no crashes, timeouts, missing code or wrong function names.
+
+**Hardest problem:** Number of Islands (mean pass rate 0.33).
+
+Full report and raw data: [`report.md`](docs/results/run-2c25a4c7-dbae-47b3-b170-9ead8455a7a6/report.md), [`results.json`](docs/results/run-2c25a4c7-dbae-47b3-b170-9ead8455a7a6/results.json).
+
+### Limitations
+- One run, 15 questions. The 95% Wilson intervals are wide (Gemma 14/15 is about 70–99%, Llama 12/15 about 55–93%), so the gap between models is suggestive, not significant.
+- The judge has to pick a winner even when both answers are equivalent, so win rates (12 judged pairs) are noisy. A tie option is planned.
+- Scores come from my own test cases. The tests were checked against reference solutions, but they are not exhaustive.
 
 ## References
 
